@@ -206,6 +206,41 @@
   /* pointer drag */
   body.dragging{user-select:none;-webkit-user-select:none}
   .drag-ghost{position:fixed;z-index:999;pointer-events:none;background:var(--accent);color:#fff;font-weight:800;font-size:1.4rem;line-height:1.2;border-radius:999px;padding:11px 26px;transform:translate(-50%,-50%) scale(1.05);box-shadow:0 10px 24px rgba(207,113,28,.35);opacity:.96}
+  /* ===== 15切り口マップ（試作） ===== */
+  section.themap{padding:34px 0 6px}
+  section.themap>h2{font-size:1.45rem;border-bottom:2px solid var(--accent);padding-bottom:6px;margin:0}
+  .map-lead{margin:10px 0 0;color:#4a382a;max-width:46em;font-size:.95rem}
+  .map-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 0 0;font-size:.82rem;color:var(--muted)}
+  .map-legend .dot-sample{color:var(--accent-dark);letter-spacing:2px}
+  .map-legend .blank-sample{display:inline-block;border:1.5px dashed #d9bd8f;border-radius:6px;padding:0 8px;background:#fffcf7;color:var(--muted)}
+  .map-tags{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px}
+  .map-tags .mt-lbl{font-size:.82rem;font-weight:800;color:var(--accent-dark);width:100%}
+  .map-tag{border:1.5px solid var(--accent);background:#fff;color:var(--accent-dark);font-weight:800;border-radius:999px;padding:7px 18px;font-size:.92rem;font-family:inherit;cursor:pointer;min-height:2.25rem}
+  .map-tag:hover{background:var(--accent-soft)}
+  .map-tag[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 0 0 4px var(--accent-soft)}
+  .map-tag:focus-visible,.map-card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .map-note{margin:8px 0 0;font-size:.88rem;color:#4a382a;min-height:1.6em}
+  .map-note strong{color:var(--accent-dark)}
+  .map-grid{display:grid;grid-template-columns:30px repeat(3,minmax(0,1fr));gap:8px;margin-top:14px;align-items:stretch}
+  .map-corner{}
+  .map-colhead{background:var(--wash);border:1px solid var(--line);border-radius:12px;text-align:center;font-weight:800;color:var(--accent-dark);font-size:.95rem;padding:8px 4px;line-height:1.45}
+  .map-colhead small{display:block;font-size:.72rem;font-weight:700;color:var(--muted)}
+  .map-rowhead{display:flex;align-items:center;justify-content:center;background:var(--wash);border:1px solid var(--line);border-radius:12px;color:var(--accent-dark);font-weight:800;font-size:.82rem;writing-mode:vertical-rl;letter-spacing:.14em;padding:8px 0}
+  .map-cell{background:#fffaf1;border:1px solid var(--line);border-radius:14px;padding:7px;display:flex;flex-direction:column;gap:7px}
+  .map-card{position:relative;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;text-align:left;cursor:pointer;font-family:inherit;width:100%;color:var(--ink);transition:border-color .18s, box-shadow .18s, opacity .18s, background .18s}
+  .map-card:hover{border-color:var(--accent)}
+  .map-card .m-star{color:var(--accent);font-size:1rem;line-height:1;margin-right:4px}
+  .map-card .m-name{font-weight:800;font-size:1.05rem;line-height:1.35}
+  .map-card .m-dots{display:block;color:var(--accent-dark);font-size:.7rem;letter-spacing:3px;margin-top:5px;line-height:1.5;word-break:break-all}
+  .map-card .m-count{display:block;font-size:.74rem;color:var(--muted);margin-top:2px;line-height:1.5}
+  .map-card.blank{border-style:dashed;border-color:#dcc093;background:#fffdf8;opacity:.66}
+  .map-card.blank .m-star{color:#cbb27f}
+  .map-card.blank .m-count{font-weight:700;color:#a68d63}
+  .map-card.selected{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent-soft),0 4px 14px rgba(207,113,28,.14)}
+  .map-card.lit{border-color:var(--accent-dark);background:#fff1dc;box-shadow:0 0 0 3px var(--accent-soft),0 0 18px rgba(207,113,28,.35)}
+  .map-card.lit .m-star{color:var(--accent-dark)}
+  .map-card.dim{opacity:.34}
+  .map-card.blank.dim{opacity:.22}
   footer{border-top:1px solid var(--line);margin-top:36px;padding:18px 0 30px;color:var(--muted);font-size:.85rem}
   footer p{margin:4px 0}
   @media (max-width:720px){
@@ -222,6 +257,15 @@
     .dept{font-size:.72rem}
     h1{font-size:1.32rem}
     .fac-grid{grid-template-columns:1fr}
+    .map-grid{grid-template-columns:22px repeat(3,minmax(0,1fr));gap:6px}
+    .map-cell{padding:5px;gap:5px}
+    .map-card{padding:8px 8px;border-radius:10px}
+    .map-card .m-name{font-size:.88rem}
+    .map-card .m-star{font-size:.85rem;margin-right:2px}
+    .map-card .m-dots{letter-spacing:2px}
+    .map-colhead{font-size:.85rem;padding:6px 2px}
+    .map-rowhead{font-size:.74rem}
+    .map-tag{padding:7px 14px;font-size:.88rem}
     .cards{grid-template-columns:repeat(auto-fill,minmax(158px,1fr))}
     #detail .d-body{padding:4px 16px 18px}
     #detail .d-head{padding:16px}
@@ -317,6 +361,21 @@
 </section>
 
 <main class="wrap">
+  <section class="themap" id="mapSection" aria-label="15切り口のマップ">
+    <h2>15切り口のマップ</h2>
+    <p class="map-lead">15の切り口を1枚の地図に並べました。横は<strong>中心になる言葉</strong>（右端の言葉）、縦は<strong>要素の数</strong>です。過去の卒業研究が集まっている場所と、まだ誰も入っていない<strong>空白</strong>が一目で見えます。気になる切り口をタップすると、上の組み立てエリアにその並びが入り、候補が表示されます。</p>
+    <p class="map-legend">
+      <span><span class="dot-sample" aria-hidden="true">●</span> ＝ 過去テーマ1件</span>
+      <span><span class="blank-sample">空白</span> ＝ まだ過去テーマがない切り口（新しいテーマの余地）</span>
+      <span>✦ ＝ 切り口</span>
+    </p>
+    <div class="map-tags" id="mapTags" role="group" aria-label="サブテーマで切り口を照らす">
+      <span class="mt-lbl">サブテーマで照らす（タップすると、関係する切り口が光ります）</span>
+    </div>
+    <p class="map-note" id="mapNote" aria-live="polite"></p>
+    <div class="map-grid" id="mapGrid" role="group" aria-label="中心と要素数で並べた15切り口の地図"></div>
+  </section>
+
   <section class="faculty" id="faculty">
     <h2>担当教員</h2>
     <div class="fac-grid">
@@ -658,6 +717,7 @@ function renderBuilder(doFlip, popSlot){
     host.innerHTML = '<p class="br-wait-msg">まだチップが置かれていません。</p><p class="br-wait-sub">枠に用語を置くと、その組み合わせの意味や関連する卒業研究テーマがここに表示されます。用語は1つだけでも、2つでも構いません。</p>';
   }
   renderFreeword();
+  renderMap();
 }
 function clearDragOver(){
   SLOT_KEYS.forEach(function(k){ document.getElementById("slot-" + k).classList.remove("dragover"); });
@@ -950,8 +1010,129 @@ document.getElementById("fwInput").addEventListener("input", function(e){
   renderFreeword();
 });
 
+/* ===== 15切り口マップ（試作） ===== */
+/* サブテーマ（3つの枠組みの外側に重ねるタグ）と、各切り口の説明・教員の実績に即した対応づけ */
+var SUBTHEMES = [
+  { id:"management", label:"マネジメント",
+    note:"組織や体制をどう運営するかという視点です。中心が「管理」の切り口と、管理者教育・管理の情報が光ります。",
+    patterns:["kanri","kyoiku-kanri","joho-kanri","kyoiku-joho-kanri","joho-kyoiku-kanri","kanri-kyoiku","kanri-joho"] },
+  { id:"leadership", label:"リーダーシップ",
+    note:"人を育て、現場を動かすリーダーの視点です。管理者・指導者・推進リーダーの育成に関わる切り口が光ります。",
+    patterns:["kanri-kyoiku","joho-kanri-kyoiku","kanri","kyoiku-kanri","kanri-kyoiku-joho"] },
+  { id:"keiei", label:"経営",
+    note:"組織運営・効率・質の評価という視点です。業務の可視化やプログラム評価など、運営の判断に関わる切り口が光ります。",
+    patterns:["kanri","kanri-joho","kyoiku-kanri-joho","kyoiku-kanri","kanri-joho-kyoiku"] },
+  { id:"jinzai", label:"人材育成",
+    note:"新人・学生・専門職をどう育てるかという視点です。教育の体制づくりと、情報や管理を担う人の育成に関わる切り口が光ります。",
+    patterns:["kyoiku-kanri","kyoiku","joho-kyoiku","joho-kanri-kyoiku","kanri-kyoiku","kyoiku-joho-kanri","joho-kanri"] },
+  { id:"dx", label:"DX",
+    note:"デジタルとデータで現場を変える視点です。DX推進の体制、情報教育、業務データの活用に関わる切り口が光ります。",
+    patterns:["joho-kyoiku-kanri","joho-kyoiku","joho-kanri","kanri-joho","kyoiku-joho-kanri","kanri-joho-kyoiku"] }
+];
+var activeSubtheme = null;
+var mapBuilt = false;
+
+function buildMap(){
+  if(mapBuilt) return;
+  mapBuilt = true;
+  /* サブテーマタグ */
+  var tagHost = document.getElementById("mapTags");
+  SUBTHEMES.forEach(function(st){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "map-tag";
+    b.textContent = st.label;
+    b.setAttribute("aria-pressed", "false");
+    b.setAttribute("data-sub", st.id);
+    b.addEventListener("click", function(){
+      activeSubtheme = (activeSubtheme === st.id) ? null : st.id;
+      renderMap();
+      if(activeSubtheme){
+        var grid = document.getElementById("mapGrid");
+        var firstLit = grid ? grid.querySelector(".map-card.lit") : null;
+        if(firstLit) burstStars(firstLit);
+      }
+    });
+    tagHost.appendChild(b);
+  });
+  /* グリッド：横＝中心（管理・教育・情報）、縦＝要素数（1・2・3） */
+  var grid = document.getElementById("mapGrid");
+  var centers = ["管理","教育","情報"];
+  var corner = document.createElement("div");
+  corner.className = "map-corner";
+  corner.setAttribute("aria-hidden", "true");
+  grid.appendChild(corner);
+  centers.forEach(function(c){
+    var h = document.createElement("div");
+    h.className = "map-colhead";
+    h.innerHTML = c + "<small>が中心</small>";
+    grid.appendChild(h);
+  });
+  [1,2,3].forEach(function(len){
+    var rh = document.createElement("div");
+    rh.className = "map-rowhead";
+    rh.textContent = len + "要素";
+    grid.appendChild(rh);
+    centers.forEach(function(c){
+      var cell = document.createElement("div");
+      cell.className = "map-cell";
+      PATTERNS.filter(function(p){ return p.center === c && p.len === len; }).forEach(function(p){
+        var n = themeCount(p);
+        var card = document.createElement("button");
+        card.type = "button";
+        card.className = "map-card" + (n === 0 ? " blank" : "");
+        card.setAttribute("data-pid", p.id);
+        card.setAttribute("aria-label", "切り口「" + p.name + "」（" + p.reading + "）。過去テーマ" + (n === 0 ? "なし（空白）" : n + "件") + "。タップで組み立てエリアに反映");
+        var dots = "";
+        for(var i = 0; i < n; i++){ dots += "●"; }
+        card.innerHTML =
+          '<span class="m-star" aria-hidden="true">✦</span><span class="m-name">' + p.name + "</span>" +
+          (n > 0
+            ? '<span class="m-dots" aria-hidden="true">' + dots + '</span><span class="m-count">過去テーマ ' + n + "件</span>"
+            : '<span class="m-count">空白 ― まだテーマなし</span>');
+        card.addEventListener("click", function(){ selectFromMap(p, card); });
+        cell.appendChild(card);
+      });
+      grid.appendChild(cell);
+    });
+  });
+}
+function renderMap(){
+  if(!mapBuilt) return;
+  var res = assemblyPattern();
+  var selId = res.pattern ? res.pattern.id : null;
+  var active = null;
+  SUBTHEMES.forEach(function(st){ if(st.id === activeSubtheme) active = st; });
+  document.querySelectorAll(".map-tag").forEach(function(b){
+    b.setAttribute("aria-pressed", b.getAttribute("data-sub") === activeSubtheme ? "true" : "false");
+  });
+  var note = document.getElementById("mapNote");
+  if(note){
+    note.innerHTML = active
+      ? "<strong>" + active.label + "</strong> ― " + active.note + "（もう一度タップすると解除）"
+      : "サブテーマを選ぶと、その視点と関係する切り口が光ります。3つの枠組みはそのままに、関心の切り口を重ねられます。";
+  }
+  document.querySelectorAll(".map-card").forEach(function(card){
+    var pid = card.getAttribute("data-pid");
+    card.classList.toggle("selected", pid === selId);
+    var lit = !!(active && active.patterns.indexOf(pid) >= 0);
+    card.classList.toggle("lit", lit);
+    card.classList.toggle("dim", !!active && !lit);
+  });
+}
+function selectFromMap(p, el){
+  syncAssemblyFromPattern(p);
+  picked = null;
+  lastPlacedSlot = null;
+  renderBuilder(true, null);
+  burstStars(el);
+  var b = document.getElementById("builder");
+  if(b && b.scrollIntoView){ b.scrollIntoView({ behavior:"smooth", block:"start" }); }
+}
+
 /* init：初期状態は3枠すべて空欄（チップは置き場にある状態から始める） */
 wireBuilder();
+buildMap();
 renderBuilder(false, null);
 </script>
 </body>
