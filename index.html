@@ -16,6 +16,10 @@
     --ink:#33241a;
     --muted:#7d6b5d;
     --line:#ecd9bd;
+    --ocean:#1b8ac4;
+    --ocean-dark:#0d6391;
+    --ocean-soft:#e2f3fb;
+    --ocean-deep:#bfe7f8;
     --paper:#fffcf7;
     --wash:#fbf1de;
     --radius:18px;
@@ -212,7 +216,7 @@
   .map-lead{margin:10px 0 0;color:#4a382a;max-width:46em;font-size:.95rem}
   .map-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 0 0;font-size:.82rem;color:var(--muted)}
   .map-legend .dot-sample{color:var(--accent-dark);letter-spacing:2px}
-  .map-legend .blank-sample{display:inline-block;border:1.5px dashed #d9bd8f;border-radius:6px;padding:0 8px;background:#fffcf7;color:var(--muted)}
+  .map-legend .blank-sample{display:inline-block;border:1.5px dashed var(--ocean);border-radius:6px;padding:0 8px;background:var(--ocean-soft);color:var(--ocean-dark);font-weight:700}
   .map-tags{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px}
   .map-tags .mt-lbl{font-size:.82rem;font-weight:800;color:var(--accent-dark);width:100%}
   .map-tag{border:1.5px solid var(--accent);background:#fff;color:var(--accent-dark);font-weight:800;border-radius:999px;padding:7px 18px;font-size:.92rem;font-family:inherit;cursor:pointer;min-height:2.25rem}
@@ -233,14 +237,19 @@
   .map-card .m-name{font-weight:800;font-size:1.05rem;line-height:1.35}
   .map-card .m-dots{display:block;color:var(--accent-dark);font-size:.7rem;letter-spacing:3px;margin-top:5px;line-height:1.5;word-break:break-all}
   .map-card .m-count{display:block;font-size:.74rem;color:var(--muted);margin-top:2px;line-height:1.5}
-  .map-card.blank{border-style:dashed;border-color:#dcc093;background:#fffdf8;opacity:.66}
-  .map-card.blank .m-star{color:#cbb27f}
-  .map-card.blank .m-count{font-weight:700;color:#a68d63}
+  .map-card.blank{border-style:dashed;border-color:var(--ocean);background:var(--ocean-soft);box-shadow:0 4px 12px rgba(27,138,196,.18);animation:blankPulse 2s ease-in-out infinite}
+  .map-card.blank .m-star{color:var(--ocean)}
+  .map-card.blank .m-name{color:var(--ocean-dark)}
+  .map-card.blank .m-count{font-weight:700;color:var(--ocean-dark)}
+  @keyframes blankPulse{0%,100%{transform:scale(1);filter:brightness(1)}50%{transform:scale(1.04);filter:brightness(1.07)}}
   .map-card.selected{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent-soft),0 4px 14px rgba(207,113,28,.14)}
   .map-card.lit{border-color:var(--accent-dark);background:#fff1dc;box-shadow:0 0 0 3px var(--accent-soft),0 0 18px rgba(207,113,28,.35)}
   .map-card.lit .m-star{color:var(--accent-dark)}
+  .map-card.blank.lit{border-color:var(--ocean-dark);background:var(--ocean-deep);box-shadow:0 0 0 3px rgba(27,138,196,.35),0 0 22px rgba(27,138,196,.55);animation:blankPulseLit 2s ease-in-out infinite}
+  .map-card.blank.lit .m-star{color:var(--ocean-dark)}
+  @keyframes blankPulseLit{0%,100%{transform:scale(1.02);filter:brightness(1.02)}50%{transform:scale(1.07);filter:brightness(1.1)}}
   .map-card.dim{opacity:.34}
-  .map-card.blank.dim{opacity:.22}
+  .map-card.blank.dim{opacity:.25;animation:none}
   footer{border-top:1px solid var(--line);margin-top:36px;padding:18px 0 30px;color:var(--muted);font-size:.85rem}
   footer p{margin:4px 0}
   @media (max-width:720px){
@@ -282,6 +291,7 @@
     .card{transition:none}
     .slot,.bank-chip{transition:none}
     .placed-chip.pop,.br-term.flip{animation:none}
+    .map-card.blank,.map-card.blank.lit{animation:none}
     .spark{display:none}
   }
   @media print{
@@ -366,7 +376,7 @@
     <p class="map-lead">15の切り口を1枚の地図に並べました。横は<strong>中心になる言葉</strong>（右端の言葉）、縦は<strong>要素の数</strong>です。過去の卒業研究が集まっている場所と、まだ誰も入っていない<strong>空白</strong>が一目で見えます。気になる切り口をタップすると、上の組み立てエリアにその並びが入り、候補が表示されます。</p>
     <p class="map-legend">
       <span><span class="dot-sample" aria-hidden="true">●</span> ＝ 過去テーマ1件</span>
-      <span><span class="blank-sample">空白</span> ＝ まだ過去テーマがない切り口（新しいテーマの余地）</span>
+      <span><span class="blank-sample">空白</span> ＝ まだ誰も入っていない場所（ブルーオーシャン）</span>
       <span>✦ ＝ 切り口</span>
     </p>
     <div class="map-tags" id="mapTags" role="group" aria-label="サブテーマで切り口を照らす">
